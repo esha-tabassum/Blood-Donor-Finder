@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Blood Donor Finder - Connect with verified blood donors in your city. Save lives by donating blood.">
+    <meta name="keywords" content="blood donation Pakistan, find blood donor, donate blood Karachi Lahore Islamabad">
+    <meta name="author" content="Blood Donor Finder">
+    <meta property="og:title" content="Blood Donor Finder - Save Lives">
+    <meta property="og:description" content="Connect with verified donors in real-time.">
+    <title>Blood Donor Finder – Save Lives</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER / NAV ===== -->
+<header>
+    <nav>
+        <div class="nav-mobile-row">
+            <a href="home.html" class="logo" aria-label="Home">
+                <span class="logo-icon">🩸</span>
+                <span>Blood Donor Finder</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="home.html" class="active">Home</a></li>
+            <li><a href="search.html">Find Donors</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <button class="btn btn-nav-login" onclick="openAuthModal('login')">Log In</button>
+            <button class="btn btn-nav-signup" onclick="openAuthModal('signup')">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero" aria-label="Hero section">
+    <!-- Background gallery images cycle behind hero -->
+    <div class="hero-gallery" id="heroBgGallery" aria-hidden="true"></div>
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <!-- Floating particles -->
+    <div id="particles" aria-hidden="true"></div>
+
+    <div class="hero-content">
+        <div class="hero-badge">🩸 &nbsp; Trusted Blood Donor Network</div>
+        <h1>
+            Donate Blood,<br>
+            <span>Save a Life Today</span>
+        </h1>
+        <p class="hero-sub">
+            Connect instantly with verified donors and recipients across Pakistan.
+            Every second counts — find matching blood types near you, 24/7.
+        </p>
+        <div class="hero-cta">
+            <a href="search.html" class="btn btn-primary btn-lg">🔍 Find Donors Now</a>
+            <a href="register.html" class="btn btn-secondary btn-lg">💉 Become a Donor</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item"><div class="stat-value" data-target="5000">0</div><div class="stat-label">Active Donors</div></div>
+            <div class="stat-item"><div class="stat-value" data-target="12500">0</div><div class="stat-label">Lives Saved</div></div>
+            <div class="stat-item"><div class="stat-value" data-target="50">0</div><div class="stat-label">Cities Covered</div></div>
+            <div class="stat-item"><div class="stat-value" data-target="24">0</div><div class="stat-label">Hrs Available</div></div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+        <span>↓</span><span style="font-size:.7rem;letter-spacing:.8px">SCROLL</span>
+    </div>
+</section>
+
+
+<!-- ===== GALLERY STRIP ===== -->
+<section class="gallery-section section-sm" aria-label="Gallery">
+    <div class="container">
+        <h2 class="section-heading reveal">Gallery &amp; Impact</h2>
+        <p class="section-sub reveal">Real moments from donation camps across Pakistan</p>
+
+        <div class="gallery-strip-wrap reveal">
+            <div class="gallery-strip" id="galleryStrip">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="features-section section" aria-labelledby="howHeading">
+    <div class="container">
+        <h2 class="section-heading reveal" id="howHeading"><span class="highlight">How It</span> Works</h2>
+        <p class="section-sub reveal">Three simple steps to connect, donate, and save lives</p>
+        <div class="features-grid reveal-stagger">
+            <article class="feature-card">
+                <div class="feature-emoji">📋</div>
+                <div class="feature-num">1</div>
+                <h3>Register Your Profile</h3>
+                <p>Create an account with your blood type, location, and availability in under 5 minutes.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-emoji">🔍</div>
+                <div class="feature-num">2</div>
+                <h3>Search or Be Found</h3>
+                <p>Search donors by blood type and city, or list yourself to be contacted by those in urgent need.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-emoji">💬</div>
+                <div class="feature-num">3</div>
+                <h3>Connect Directly</h3>
+                <p>Message verified donors, arrange timing, and coordinate donation through hospitals securely.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== BLOOD TYPES ===== -->
+<section class="blood-types-section section" aria-labelledby="bloodTypesHeading">
+    <div class="container">
+        <h2 class="section-heading reveal" id="bloodTypesHeading">Blood Type Compatibility</h2>
+        <p class="section-sub reveal">Understanding who can donate to whom</p>
+
+        <!-- Toggle to show/hide the compatibility chart -->
+        <div style="text-align:center;margin-bottom:2rem;" class="reveal">
+            <button class="btn btn-outline" id="toggleChart" onclick="toggleCompatibilityChart()">
+                📊 Show Compatibility Chart
+            </button>
+        </div>
+
+        <div id="compatibilityChart" style="display:none;margin-bottom:2rem;overflow-x:auto;" class="table-wrapper">
+            <table class="donors-table" style="min-width:480px">
+                <thead>
+                    <tr>
+                        <th>Donor Type</th>
+                        <th>Can Donate To</th>
+                        <th>Can Receive From</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="blood-badge">O-</span></td><td>ALL types</td><td>O- only</td></tr>
+                    <tr><td><span class="blood-badge">O+</span></td><td>O+, A+, B+, AB+</td><td>O-, O+</td></tr>
+                    <tr><td><span class="blood-badge">A-</span></td><td>A-, A+, AB-, AB+</td><td>O-, A-</td></tr>
+                    <tr><td><span class="blood-badge">A+</span></td><td>A+, AB+</td><td>O-, O+, A-, A+</td></tr>
+                    <tr><td><span class="blood-badge">B-</span></td><td>B-, B+, AB-, AB+</td><td>O-, B-</td></tr>
+                    <tr><td><span class="blood-badge">B+</span></td><td>B+, AB+</td><td>O-, O+, B-, B+</td></tr>
+                    <tr><td><span class="blood-badge">AB-</span></td><td>AB-, AB+</td><td>O-, A-, B-, AB-</td></tr>
+                    <tr><td><span class="blood-badge">AB+</span></td><td>AB+ only</td><td>ALL types</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="blood-types-grid reveal-stagger">
+            <article class="blood-type-card type-o">
+                <div class="blood-type-badge">O</div>
+                <h3>Type O – Universal Donor ⭐</h3>
+                <p><strong>O+:</strong> Donates to O+, A+, B+, AB+</p>
+                <p><strong>O−:</strong> Can donate to <em>any</em> blood type</p>
+            </article>
+            <article class="blood-type-card type-a">
+                <div class="blood-type-badge">A</div>
+                <h3>Type A – Common Type</h3>
+                <p><strong>A+:</strong> Donates to A+, AB+</p>
+                <p><strong>A−:</strong> Donates to A−, A+, AB−, AB+</p>
+            </article>
+            <article class="blood-type-card type-b">
+                <div class="blood-type-badge">B</div>
+                <h3>Type B – Less Common</h3>
+                <p><strong>B+:</strong> Donates to B+, AB+</p>
+                <p><strong>B−:</strong> Donates to B−, B+, AB−, AB+</p>
+            </article>
+            <article class="blood-type-card type-ab">
+                <div class="blood-type-badge">AB</div>
+                <h3>Type AB – Universal Recipient 👑</h3>
+                <p><strong>AB+:</strong> Can receive from anyone</p>
+                <p><strong>AB−:</strong> Receives from all Rh− types</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== CTA ===== -->
+<section class="cta-section" aria-label="Call to action">
+    <div class="container">
+        <h2 class="reveal">Ready to Make a Difference?</h2>
+        <p class="reveal">Whether you need blood urgently or want to give the gift of life — start here.</p>
+        <div class="cta-buttons reveal">
+            <a href="search.html" class="btn btn-primary btn-lg">🔍 Search Donors</a>
+            <a href="register.html" class="btn btn-secondary btn-lg">💉 Register to Donate</a>
+            <button class="btn btn-secondary btn-lg" onclick="openAuthModal('signup')">👤 Create Account</button>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>🩸 Blood Donor Finder</h3>
+                <p>Connecting donors with those in need across Pakistan. Our platform saves lives by making blood donation easy, safe, and accessible.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html">🏠 Home</a></li>
+                    <li><a href="search.html">🔍 Find Donors</a></li>
+                    <li><a href="register.html">💉 Register</a></li>
+                    <li><a href="contact.html">✉️ Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <address style="font-style:normal">
+                    <p>📧 <strong>support@blooddonorfinder.com</strong></p>
+                    <p>☎️ <strong>Emergency: +92 300 1234567</strong></p>
+                    <p>📍 Available 24/7 for blood emergencies</p>
+                </address>
+            </div>
+        </div>
+        <div class="footer-divider">
+            <p>© 2026 Blood Donor Finder. All rights reserved. Made with ❤️ to save lives.</p>
+            <p>For medical emergencies, contact your nearest hospital immediately.</p>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ===== AUTH MODAL (Login / Sign Up) ===== -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-label="Authentication">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="authModalTitle">Welcome Back 👋</h2>
+            <button class="modal-close" onclick="closeAuthModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-tabs" role="tablist">
+                <button class="modal-tab active" id="tabLogin" role="tab" onclick="switchAuthTab('login')">Log In</button>
+                <button class="modal-tab" id="tabSignup" role="tab" onclick="switchAuthTab('signup')">Sign Up</button>
+            </div>
+            <div id="authMsg"></div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="your.email@example.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+                    <small class="hint"><a href="#" onclick="return false" style="color:var(--red)">Forgot password?</a></small>
+                </div>
+                <button class="btn btn-primary" style="width:100%" onclick="handleLogin()">Log In →</button>
+                <p style="text-align:center;margin-top:14px;font-size:.85rem">Don't have an account? <a href="#" onclick="switchAuthTab('signup');return false">Sign up free</a></p>
+            </div>
+
+            <!-- SIGNUP FORM -->
+            <div id="signupForm" style="display:none">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signupName">Full Name *</label>
+                        <input type="text" id="signupName" placeholder="Ahmed Khan" autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupBloodType">Blood Type</label>
+                        <select id="signupBloodType">
+                            <option value="">Select…</option>
+                            <option>O+</option><option>O-</option>
+                            <option>A+</option><option>A-</option>
+                            <option>B+</option><option>B-</option>
+                            <option>AB+</option><option>AB-</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email Address *</label>
+                    <input type="email" id="signupEmail" placeholder="your.email@example.com" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password *</label>
+                    <input type="password" id="signupPassword" placeholder="Minimum 8 characters" autocomplete="new-password">
+                    <!-- Password strength bar -->
+                    <div id="pwStrengthBar" style="height:4px;border-radius:99px;background:var(--border);margin-top:6px;overflow:hidden">
+                        <div id="pwStrengthFill" style="height:100%;width:0;transition:width .4s ease;border-radius:99px"></div>
+                    </div>
+                    <small class="hint" id="pwStrengthLabel">Enter a password</small>
+                </div>
+                <div class="checkbox-group" style="margin-bottom:20px">
+                    <input type="checkbox" id="signupTerms">
+                    <label for="signupTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                <button class="btn btn-primary" style="width:100%" onclick="handleSignup()">Create Account →</button>
+                <p style="text-align:center;margin-top:14px;font-size:.85rem">Already registered? <a href="#" onclick="switchAuthTab('login');return false">Log in</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ===== THEME TOGGLE ===== -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Blood Donor Finder - Get in touch with our 24/7 support team.">
+    <title>Contact Us – Blood Donor Finder</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    @media (max-width: 768px) {
+        .contact-form-layout { grid-template-columns: 1fr !important; }
+    }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="nav-mobile-row">
+            <a href="home.html" class="logo">
+                <span class="logo-icon">🩸</span>
+                <span>Blood Donor Finder</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="search.html">Find Donors</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <button class="btn btn-nav-login" onclick="openAuthModal('login')">Log In</button>
+            <button class="btn btn-nav-signup" onclick="openAuthModal('signup')">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<div class="page-hero">
+    <h1>📬 Contact Our Support Team</h1>
+    <p>Questions about the platform or need urgent assistance? Our medical support team is here 24/7.</p>
+</div>
+
+<main>
+    <div class="container">
+        <div id="messageContainer" style="margin-top:2rem"></div>
+
+        <!-- CONTACT CARDS -->
+        <section style="padding:56px 0 0" aria-labelledby="supportHeading">
+            <h2 class="section-heading reveal" id="supportHeading">Support Channels</h2>
+            <div class="contact-grid reveal-stagger" style="margin-top:2rem">
+                <article class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Emergency Hotline</h3>
+                    <p><strong>+92 300 1234567</strong></p>
+                    <small>Available 24/7 for urgent blood requests</small>
+                </article>
+                <article class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Technical Support</h3>
+                    <p><a href="mailto:support@blooddonorfinder.com">support@blooddonorfinder.com</a></p>
+                    <small>Response within 2 hours on business days</small>
+                </article>
+                <article class="contact-card">
+                    <div class="contact-icon">🩺</div>
+                    <h3>Medical Inquiries</h3>
+                    <p><a href="mailto:medical@blooddonorfinder.com">medical@blooddonorfinder.com</a></p>
+                    <small>Health-related questions and donor screening</small>
+                </article>
+                <article class="contact-card">
+                    <div class="contact-icon">🕐</div>
+                    <h3>Office Hours</h3>
+                    <p>Mon – Fri: 9 AM – 5 PM</p>
+                    <p>Saturday: 10 AM – 2 PM</p>
+                    <small>Closed on Sundays &amp; Holidays</small>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT FORM -->
+        <section style="padding:48px 0" aria-labelledby="formHeading">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start" class="contact-form-layout">
+                <div class="reveal">
+                    <h2 id="formHeading">Send Us a Message</h2>
+                    <p>Fill out the form and we'll get back to you within 2 hours on business days.</p>
+
+                    <form id="contactForm" class="form-card" style="margin-top:1.5rem" novalidate>
+                        <div class="form-group">
+                            <label for="senderName">Your Name *</label>
+                            <input type="text" id="senderName" name="senderName" required placeholder="Your full name" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="senderEmail">Your Email *</label>
+                            <input type="email" id="senderEmail" name="senderEmail" required placeholder="your@email.com" autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="What is this about?">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required placeholder="Please describe your inquiry…"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg" style="width:100%">📨 Send Message</button>
+                    </form>
+                </div>
+
+                <!-- MAP PLACEHOLDER + SUPPORT CARDS -->
+                <div class="reveal" style="margin-top:0">
+                    <h2>How Can We Help?</h2>
+                    <p style="margin-bottom:1.5rem">Choose the right channel for your needs:</p>
+                    <div class="support-grid">
+                        <div class="support-card">
+                            <h3>🔧 Technical Support</h3>
+                            <p style="font-size:.88rem">Having trouble with the website?</p>
+                            <a href="mailto:support@blooddonorfinder.com" class="btn btn-primary btn-sm" style="margin-top:10px;display:inline-block">Contact Support</a>
+                        </div>
+                        <div class="support-card">
+                            <h3>💬 General Inquiry</h3>
+                            <p style="font-size:.88rem">Questions about our service?</p>
+                            <a href="mailto:info@blooddonorfinder.com" class="btn btn-primary btn-sm" style="margin-top:10px;display:inline-block">Email Us</a>
+                        </div>
+                        <div class="support-card">
+                            <h3>🚨 Emergency</h3>
+                            <p style="font-size:.88rem">Need urgent assistance?</p>
+                            <a href="tel:+923001234567" class="btn btn-success btn-sm" style="margin-top:10px;display:inline-block">Call Now</a>
+                        </div>
+                    </div>
+
+                    <!-- IP API Info Box placeholder -->
+                    <div id="locationBox" style="margin-top:24px"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL MEDIA -->
+        <section style="padding:48px 0 80px;text-align:center" aria-labelledby="socialHeading">
+            <h2 class="section-heading reveal" id="socialHeading">Stay Connected 🌐</h2>
+            <p class="section-sub reveal">Follow us for blood donation tips, campaigns, and updates</p>
+            <div class="social-buttons reveal">
+                <a href="https://facebook.com/blooddonorfinder" target="_blank" rel="noopener" class="btn btn-social">👍 Facebook</a>
+                <a href="https://twitter.com/blooddonorfinder" target="_blank" rel="noopener" class="btn btn-social">𝕏 Twitter</a>
+                <a href="https://youtube.com/blooddonorfinder" target="_blank" rel="noopener" class="btn btn-social">▶️ YouTube</a>
+                <a href="https://instagram.com/blooddonorfinder" target="_blank" rel="noopener" class="btn btn-social">📸 Instagram</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-divider" style="border-top:none;padding-top:0">
+            <p>© 2026 Blood Donor Finder. All rights reserved.</p>
+            <p>Emergency Hotline: <strong>+92 300 1234567</strong> | For medical emergencies contact your nearest hospital.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="modal-header"><h2 id="authModalTitle">Welcome Back 👋</h2><button class="modal-close" onclick="closeAuthModal()">✕</button></div>
+        <div class="modal-body">
+            <div class="modal-tabs"><button class="modal-tab active" id="tabLogin" onclick="switchAuthTab('login')">Log In</button><button class="modal-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button></div>
+            <div id="authMsg"></div>
+            <div id="loginForm"><div class="form-group"><label for="loginEmail">Email</label><input type="email" id="loginEmail" placeholder="your@email.com"></div><div class="form-group"><label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="Password"></div><button class="btn btn-primary" style="width:100%" onclick="handleLogin()">Log In →</button></div>
+            <div id="signupForm" style="display:none"><div class="form-group"><label for="signupName">Full Name</label><input type="text" id="signupName" placeholder="Your Name"></div><div class="form-group"><label for="signupEmail">Email</label><input type="email" id="signupEmail" placeholder="your@email.com"></div><div class="form-group"><label for="signupPassword">Password</label><input type="password" id="signupPassword" placeholder="Min 8 chars"><div id="pwStrengthBar" style="height:4px;border-radius:99px;background:var(--border);margin-top:6px"><div id="pwStrengthFill" style="height:100%;width:0;transition:width .4s;border-radius:99px"></div></div><small id="pwStrengthLabel" class="hint">Enter a password</small></div><div class="checkbox-group" style="margin-bottom:16px"><input type="checkbox" id="signupTerms"><label for="signupTerms">I agree to Terms &amp; Privacy Policy</label></div><button class="btn btn-primary" style="width:100%" onclick="handleSignup()">Create Account →</button></div>
+        </div>
+    </div>
+</div>
+
+<button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+
+<script src="script.js"></script>
+</body>
+</html>

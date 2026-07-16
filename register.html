@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register as a blood donor and help save lives across Pakistan.">
+    <title>Register as Donor – Blood Donor Finder</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="register-page">
+
+<header>
+    <nav>
+        <div class="nav-mobile-row">
+            <a href="home.html" class="logo">
+                <span class="logo-icon">🩸</span>
+                <span>Blood Donor Finder</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="search.html">Find Donors</a></li>
+            <li><a href="register.html" class="active">Register</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <button class="btn btn-nav-login" onclick="openAuthModal('login')">Log In</button>
+            <button class="btn btn-nav-signup" onclick="openAuthModal('signup')">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<div class="page-hero">
+    <h1>💉 Become a Registered Blood Donor</h1>
+    <p>Join thousands of donors saving lives. Register in under 5 minutes and become part of our emergency response network.</p>
+</div>
+
+<main>
+    <div class="container" style="max-width:860px">
+        <div id="messageContainer" style="margin-top:2rem"></div>
+
+        <!-- REGISTRATION FORM -->
+        <section style="padding:48px 0 0">
+            <h2 class="section-heading" style="text-align:left;margin-bottom:2rem">Complete Your Registration</h2>
+            <form id="registrationForm" class="form-card" novalidate>
+
+                <!-- Personal Info -->
+                <div class="form-section-title">👤 Personal Information</div>
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name" autocomplete="name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" required placeholder="18 – 65" min="18" max="65" autocomplete="off">
+                        <small class="hint">Must be between 18 and 65 years old</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="bloodType">Blood Type *</label>
+                        <select id="bloodType" name="bloodType" required>
+                            <option value="">— Select Blood Type —</option>
+                            <option>O+</option><option>O-</option>
+                            <option>A+</option><option>A-</option>
+                            <option>B+</option><option>B-</option>
+                            <option>AB+</option><option>AB-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="form-section-title" style="margin-top:8px">📞 Contact Information</div>
+                <div class="form-group">
+                    <label for="location">City / Location *</label>
+                    <input type="text" id="location" name="location" required placeholder="Enter your city or area" autocomplete="address-level2">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="03001234567" autocomplete="tel">
+                        <small class="hint">Pakistani format: 11 digits, e.g. 03001234567</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email">
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-section-title" style="margin-top:8px">🔐 Set a Password</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPassword">Password *</label>
+                        <input type="password" id="regPassword" name="regPassword" required placeholder="Minimum 8 characters" autocomplete="new-password">
+                        <div id="regPwBar" style="height:4px;border-radius:99px;background:var(--border);margin-top:6px"><div id="regPwFill" style="height:100%;width:0;transition:width .4s;border-radius:99px"></div></div>
+                        <small class="hint" id="regPwLabel">Enter a password</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPasswordConfirm">Confirm Password *</label>
+                        <input type="password" id="regPasswordConfirm" name="regPasswordConfirm" required placeholder="Re-enter password" autocomplete="new-password">
+                    </div>
+                </div>
+
+                <!-- Health Declaration -->
+                <div class="form-section-title" style="margin-top:8px">🏥 Health Declaration</div>
+                <div class="checkbox-group" style="margin-bottom:14px">
+                    <input type="checkbox" name="health_declaration" id="health_declaration" required>
+                    <label for="health_declaration">I confirm I am in good health and eligible to donate blood. I have not had any major surgeries or health issues in the past 3 months.</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" name="terms" id="terms" required>
+                    <label for="terms">I agree to be contacted by people in need of blood and understand my contact information will be shared through this platform.</label>
+                </div>
+
+                <!-- Buttons -->
+                <div style="display:flex;gap:14px;margin-top:32px;flex-wrap:wrap">
+                    <button type="submit" class="btn btn-success btn-lg">✔ Register as Donor</button>
+                    <a href="home.html" class="btn btn-outline btn-lg">Cancel</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- ELIGIBILITY SECTION -->
+        <section style="padding:48px 0">
+            <h2 class="section-heading reveal">Donor Eligibility Requirements</h2>
+            <div class="eligibility-grid reveal-stagger" style="margin-top:2rem">
+                <article class="eligibility-card">
+                    <h3>🧬 Age &amp; Health</h3>
+                    <ul>
+                        <li>Age: 18–65 years old</li>
+                        <li>Good general health</li>
+                        <li>No major surgeries recently</li>
+                        <li>Weight: 50+ kg</li>
+                    </ul>
+                </article>
+                <article class="eligibility-card">
+                    <h3>🩸 Blood Requirements</h3>
+                    <ul>
+                        <li>Hemoglobin: 12.5+ g/dL</li>
+                        <li>Blood pressure: Normal range</li>
+                        <li>No blood-borne diseases</li>
+                        <li>All blood types welcome</li>
+                    </ul>
+                </article>
+                <article class="eligibility-card">
+                    <h3>📅 Donation Frequency</h3>
+                    <ul>
+                        <li>Males: up to 4 times/year</li>
+                        <li>Females: up to 3 times/year</li>
+                        <li>Wait 56+ days between donations</li>
+                        <li>Each donation: ~450 ml (safe amount)</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section style="text-align:center;padding-bottom:60px" class="reveal">
+            <h2>Have Questions?</h2>
+            <p>Our team is available 24/7 for blood emergencies and donor inquiries.</p>
+            <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-divider" style="border-top:none;padding-top:0">
+            <p>© 2026 Blood Donor Finder. All rights reserved.</p>
+            <p>Emergency Hotline: <strong>+92 300 1234567</strong> | For medical emergencies contact your nearest hospital.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="modal-header"><h2 id="authModalTitle">Welcome Back 👋</h2><button class="modal-close" onclick="closeAuthModal()">✕</button></div>
+        <div class="modal-body">
+            <div class="modal-tabs"><button class="modal-tab active" id="tabLogin" onclick="switchAuthTab('login')">Log In</button><button class="modal-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button></div>
+            <div id="authMsg"></div>
+            <div id="loginForm"><div class="form-group"><label for="loginEmail">Email</label><input type="email" id="loginEmail" placeholder="your@email.com"></div><div class="form-group"><label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="Password"></div><button class="btn btn-primary" style="width:100%" onclick="handleLogin()">Log In →</button></div>
+            <div id="signupForm" style="display:none"><div class="form-group"><label for="signupName">Full Name</label><input type="text" id="signupName" placeholder="Your Name"></div><div class="form-group"><label for="signupEmail">Email</label><input type="email" id="signupEmail" placeholder="your@email.com"></div><div class="form-group"><label for="signupPassword">Password</label><input type="password" id="signupPassword" placeholder="Min 8 characters"><div id="pwStrengthBar" style="height:4px;border-radius:99px;background:var(--border);margin-top:6px"><div id="pwStrengthFill" style="height:100%;width:0;transition:width .4s;border-radius:99px"></div></div><small id="pwStrengthLabel" class="hint">Enter a password</small></div><div class="checkbox-group" style="margin-bottom:16px"><input type="checkbox" id="signupTerms"><label for="signupTerms">I agree to Terms &amp; Privacy Policy</label></div><button class="btn btn-primary" style="width:100%" onclick="handleSignup()">Create Account →</button></div>
+        </div>
+    </div>
+</div>
+
+<button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+
+<script src="script.js"></script>
+</body>
+</html>

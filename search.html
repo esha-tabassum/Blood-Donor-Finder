@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search verified blood donors by blood type, location, and age across Pakistan.">
+    <meta name="keywords" content="find blood donors, blood type search Pakistan, O+ donors Karachi">
+    <title>Find Blood Donors – Blood Donor Finder</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="nav-mobile-row">
+            <a href="home.html" class="logo">
+                <span class="logo-icon">🩸</span>
+                <span>Blood Donor Finder</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="search.html" class="active">Find Donors</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <button class="btn btn-nav-login" onclick="openAuthModal('login')">Log In</button>
+            <button class="btn btn-nav-signup" onclick="openAuthModal('signup')">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<div class="page-hero">
+    <h1>🔍 Find Compatible Blood Donors</h1>
+    <p>Search our verified donor network with advanced filters. Every minute matters.</p>
+</div>
+
+<main>
+    <div class="container">
+        <div id="messageContainer"></div>
+
+        <!-- SEARCH BAR -->
+        <section class="search-section">
+            <form class="search-bar" id="searchForm" novalidate>
+                <h2 style="margin-bottom:1.4rem;font-size:1.2rem;color:var(--navy)">Advanced Donor Search</h2>
+                <div class="search-grid">
+                    <div class="form-group" style="margin-bottom:0">
+                        <label for="searchBloodType">📊 Blood Type</label>
+                        <select id="searchBloodType">
+                            <option value="">All Types</option>
+                            <option>O+</option><option>O-</option>
+                            <option>A+</option><option>A-</option>
+                            <option>B+</option><option>B-</option>
+                            <option>AB+</option><option>AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0">
+                        <label for="searchLocation">📍 City / Location</label>
+                        <input type="text" id="searchLocation" placeholder="e.g. Karachi, Lahore" autocomplete="off">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0">
+                        <label for="searchMinAge">👥 Min Age</label>
+                        <input type="number" id="searchMinAge" min="18" max="65" placeholder="18">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0">
+                        <label for="searchMaxAge">👥 Max Age</label>
+                        <input type="number" id="searchMaxAge" min="18" max="65" placeholder="65">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0">
+                        <label for="sortBy">📋 Sort By</label>
+                        <select id="sortBy">
+                            <option value="name">Name (A–Z)</option>
+                            <option value="location">Location</option>
+                            <option value="age">Age (Youngest)</option>
+                            <option value="lastDonation">Recent Donation</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-actions" style="margin-top:20px">
+                    <button type="submit" class="btn btn-primary">🔍 Search Donors</button>
+                    <button type="reset" class="btn btn-outline">🔄 Clear Filters</button>
+                    <button type="button" id="nearbyBtn" class="btn btn-outline">📍 Find Nearby</button>
+                </div>
+            </form>
+
+            <!-- Results heading -->
+            <div id="resultsInfo" style="margin-bottom:12px;display:none" class="reveal">
+                <p style="font-size:.9rem;color:var(--muted)" id="resultsCount"></p>
+            </div>
+
+            <!-- DONOR TABLE -->
+            <div class="table-wrapper">
+                <table class="donors-table" id="donorsTable">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable('name')" title="Sort by name">Name ⇅</th>
+                            <th onclick="sortTable('bloodType')" title="Sort by blood type">Blood Type ⇅</th>
+                            <th onclick="sortTable('location')" title="Sort by location">Location ⇅</th>
+                            <th onclick="sortTable('age')" title="Sort by age">Age ⇅</th>
+                            <th onclick="sortTable('lastDonation')" title="Sort by donation date">Last Donation ⇅</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donorsList">
+                        <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--muted)">Loading donors…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="searchResults"></div>
+        </section>
+
+        <!-- GUIDELINES CARDS -->
+        <section class="section-sm">
+            <h2 class="section-heading reveal">Search Guidelines</h2>
+            <div class="card-grid reveal-stagger" style="margin-top:2rem">
+                <article class="card">
+                    <h3>✅ How to Contact a Donor</h3>
+                    <ul style="list-style:none;padding:0">
+                        <li style="padding:7px 0;border-bottom:1px solid var(--border)">✓ Verify identity through the platform</li>
+                        <li style="padding:7px 0;border-bottom:1px solid var(--border)">✓ Explain your medical situation clearly</li>
+                        <li style="padding:7px 0;border-bottom:1px solid var(--border)">✓ Arrange meeting in medical settings</li>
+                        <li style="padding:7px 0;border-bottom:1px solid var(--border)">✓ Ensure donor has no contraindications</li>
+                        <li style="padding:7px 0">✓ Work with hospitals for collection</li>
+                    </ul>
+                </article>
+                <article class="card">
+                    <h3>⭐ Blood Compatibility Quick Guide</h3>
+                    <p><strong style="color:var(--red)">O−:</strong> Universal Donor — gives to all types</p>
+                    <p><strong style="color:var(--red)">O+:</strong> Donates to O+, A+, B+, AB+</p>
+                    <p><strong style="color:var(--red)">AB+:</strong> Universal Recipient — receives from all</p>
+                    <p><strong style="color:var(--red)">AB−:</strong> Receives from all Rh− types only</p>
+                </article>
+                <article class="card">
+                    <h3>🏥 Medical &amp; Safety</h3>
+                    <ul style="list-style:none;padding:0">
+                        <li style="padding:7px 0;border-bottom:1px solid var(--border)">✓ Pre-donation screening required</li>
+                        <li style="padding:7px 0;border-bottom:1px solid var(--border)">✓ Always use medical facilities</li>
+                        <li style="padding:7px 0;border-bottom:1px solid var(--border)">✓ Confirm no infectious diseases</li>
+                        <li style="padding:7px 0;border-bottom:1px solid var(--border)">✓ Donors need 48–72 hrs recovery</li>
+                        <li style="padding:7px 0">✓ All records are confidential</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-divider" style="border-top:none;padding-top:0">
+            <p>© 2026 Blood Donor Finder. All rights reserved.</p>
+            <p>Emergency Hotline: <strong>+92 300 1234567</strong> | For medical emergencies contact your nearest hospital.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Donor Contact Modal -->
+<div class="modal-backdrop" id="donorModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Donor Contact Info</h2>
+            <button class="modal-close" onclick="closeDonorModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body donor-modal-info" id="donorModalBody"></div>
+    </div>
+</div>
+
+<!-- AUTH MODAL (shared across pages) -->
+<div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="authModalTitle">Welcome Back 👋</h2>
+            <button class="modal-close" onclick="closeAuthModal()" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-tabs"><button class="modal-tab active" id="tabLogin" onclick="switchAuthTab('login')">Log In</button><button class="modal-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button></div>
+            <div id="authMsg"></div>
+            <div id="loginForm"><div class="form-group"><label for="loginEmail">Email</label><input type="email" id="loginEmail" placeholder="your@email.com"></div><div class="form-group"><label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="Password"></div><button class="btn btn-primary" style="width:100%" onclick="handleLogin()">Log In →</button></div>
+            <div id="signupForm" style="display:none"><div class="form-group"><label for="signupName">Full Name</label><input type="text" id="signupName" placeholder="Your Name"></div><div class="form-group"><label for="signupEmail">Email</label><input type="email" id="signupEmail" placeholder="your@email.com"></div><div class="form-group"><label for="signupPassword">Password</label><input type="password" id="signupPassword" placeholder="Min 8 characters"><div id="pwStrengthBar" style="height:4px;border-radius:99px;background:var(--border);margin-top:6px"><div id="pwStrengthFill" style="height:100%;width:0;transition:width .4s;border-radius:99px"></div></div><small id="pwStrengthLabel" class="hint">Enter a password</small></div><div class="checkbox-group" style="margin-bottom:16px"><input type="checkbox" id="signupTerms"><label for="signupTerms">I agree to Terms &amp; Privacy Policy</label></div><button class="btn btn-primary" style="width:100%" onclick="handleSignup()">Create Account →</button></div>
+        </div>
+    </div>
+</div>
+
+<button id="backToTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+
+<script src="script.js"></script>
+</body>
+</html>
